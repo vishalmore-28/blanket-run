@@ -1,0 +1,29 @@
+services:
+  localstack:
+    image: localstack/localstack:3.8
+    container_name: blanket-run-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=dynamodb,s3,sns
+      - DEFAULT_REGION=ap-south-1
+      - EAGER_SERVICE_LOADING=1
+    volumes:
+      - ./infra/localstack-init.sh:/etc/localstack/init/ready.d/init-aws.sh
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: blanket-run-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=aws
+      - AWS_REGION=ap-south-1
+      - AWS_ENDPOINT=http://localstack:4566
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - APP_S3_BUCKET=blanket-run-proofs
+    depends_on:
+      - localstack

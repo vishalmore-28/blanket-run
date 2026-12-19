@@ -1,0 +1,44 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Blanket Run - Concurrency-safe winter donation dispatch on AWS
+
+Globals:
+  Function:
+    Runtime: java17
+    MemorySize: 512
+    Timeout: 15
+
+Resources:
+  BlanketRunTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: BlanketRunData
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+
+  DeliveryProofsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "blanket-run-proofs-${AWS::AccountId}"
+
+  BlanketRunAlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: blanket-run-alerts
+
+Outputs:
+  DynamoTableName:
+    Value: !Ref BlanketRunTable
+  ProofsBucketName:
+    Value: !Ref DeliveryProofsBucket
+  AlertsTopicArn:
+    Value: !Ref BlanketRunAlertsTopic

@@ -1,0 +1,25 @@
+# Build outputs
+target/
+dist/
+build/
+*.jar
+*.war
+
+# Dependencies
+node_modules/
+
+# Local runtime persistence & uploads
+data/
+backend/data/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
