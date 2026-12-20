@@ -34,8 +34,10 @@ Blanket Run coordinates the entire lifecycle from donation logging to admin-veri
 
 ---
 
-## 5. Screenshots
-- UI Design & Live Views: Built in a clean light-theme winter aesthetic (`frontend/public/images/hero-winter.jpg`, `bundle-wool.jpg`, `bundle-jackets.jpg`, `bundle-thermals.jpg`). *(Capture live screenshots from `http://localhost:5173/` before final Devpost/WeMakeDevs submission.)*
+## 5. Screenshots & Live AWS Evidence
+![Blanket Run Admin Dashboard on LocalStack DynamoDB](docs/screenshots/admin-live-aws.png)
+
+* Full live LocalStack (`DynamoDB`, `S3`, `SNS`) + Amazon Corretto 17 verification evidence: [AWS_VERIFICATION_EVIDENCE.md](docs/AWS_VERIFICATION_EVIDENCE.md)
 
 ---
 
